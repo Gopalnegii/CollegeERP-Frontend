@@ -18,7 +18,7 @@ import { ConfirmDialog } from '@/components/shared/confirm-dialog';
 import { Drawer, Modal } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { FormField, Input } from '@/components/ui/input';
+import { FormField, Input, PasswordInput } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
 
 const baseStudentFields = {
@@ -481,9 +481,8 @@ export default function StudentsPage() {
                 error={form.formState.errors.password?.message}
                 hint="Minimum 8 characters."
               >
-                <Input
+                <PasswordInput
                   id="stu-password"
-                  type="password"
                   placeholder="••••••••"
                   error={form.formState.errors.password?.message}
                   {...form.register('password')}

@@ -15,7 +15,7 @@ import { ErrorBanner } from '@/components/shared/conflict-banner';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { FormField, Input } from '@/components/ui/input';
+import { FormField, Input, PasswordInput } from '@/components/ui/input';
 import { Modal } from '@/components/ui/dialog';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -199,9 +199,8 @@ export default function AccountPage() {
                 required
                 error={emailForm.formState.errors.currentPassword?.message}
               >
-                <Input
+                <PasswordInput
                   id="acct-email-pw"
-                  type="password"
                   autoComplete="current-password"
                   error={emailForm.formState.errors.currentPassword?.message}
                   {...emailForm.register('currentPassword')}
@@ -239,9 +238,8 @@ export default function AccountPage() {
                 required
                 error={passwordForm.formState.errors.currentPassword?.message}
               >
-                <Input
+                <PasswordInput
                   id="pw-current"
-                  type="password"
                   autoComplete="current-password"
                   error={passwordForm.formState.errors.currentPassword?.message}
                   {...passwordForm.register('currentPassword')}
@@ -255,9 +253,8 @@ export default function AccountPage() {
                 hint="Minimum 8 characters."
                 error={passwordForm.formState.errors.newPassword?.message}
               >
-                <Input
+                <PasswordInput
                   id="pw-new"
-                  type="password"
                   autoComplete="new-password"
                   error={passwordForm.formState.errors.newPassword?.message}
                   {...passwordForm.register('newPassword')}
@@ -270,9 +267,8 @@ export default function AccountPage() {
                 required
                 error={passwordForm.formState.errors.confirmPassword?.message}
               >
-                <Input
+                <PasswordInput
                   id="pw-confirm"
-                  type="password"
                   autoComplete="new-password"
                   error={passwordForm.formState.errors.confirmPassword?.message}
                   {...passwordForm.register('confirmPassword')}
