@@ -29,7 +29,8 @@ export const apiClient = axios.create({
     'Content-Type': 'application/json',
     Accept: 'application/json',
   },
-  timeout: 20000,
+  // Allow enough time for Render free-tier cold-start wakeup (~30-50s)
+  timeout: 65000,
 });
 
 apiClient.interceptors.request.use((config: InternalAxiosRequestConfig) => {
